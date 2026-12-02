@@ -58,5 +58,5 @@ models or third-party libraries.
 
 ## Files
 
-`dukaan_desk.py` agent and tools, `server.py` web UI, `catalog.json` sample shop,
+`LICENSE` MIT. `dukaan_desk.py` agent and tools, `server.py` web UI, `catalog.json` sample shop,
 `scenarios.json` and `eval.py` evaluation, `test_dukaan.py` tests, `demo.py` terminal demo.
