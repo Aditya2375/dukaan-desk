@@ -1,0 +1,29 @@
+{
+  "items": [
+    {"sku": "rice", "name": "Rice (loose)", "unit": "kg", "price": 60.0, "stock": 80, "category": "grain", "aliases": ["rice", "chawal", "chaawal", "chawaal"]},
+    {"sku": "atta", "name": "Wheat flour (atta)", "unit": "kg", "price": 45.0, "stock": 60, "category": "grain", "aliases": ["atta", "aata", "wheat flour", "gehu ka atta"]},
+    {"sku": "toor_dal", "name": "Toor dal", "unit": "kg", "price": 140.0, "stock": 30, "category": "dal", "aliases": ["toor dal", "tur dal", "arhar dal", "toor"]},
+    {"sku": "moong_dal", "name": "Moong dal", "unit": "kg", "price": 130.0, "stock": 3, "category": "dal", "aliases": ["moong dal", "mung dal", "moong"]},
+    {"sku": "sugar", "name": "Sugar", "unit": "kg", "price": 48.0, "stock": 40, "category": "staple", "aliases": ["sugar", "cheeni", "chini", "shakkar"]},
+    {"sku": "salt", "name": "Salt 1kg packet", "unit": "packet", "price": 25.0, "stock": 50, "category": "staple", "aliases": ["salt", "namak"]},
+    {"sku": "sunflower_oil", "name": "Sunflower oil", "unit": "litre", "price": 155.0, "stock": 24, "category": "oil", "aliases": ["sunflower oil", "refined oil", "sunflower tel"]},
+    {"sku": "mustard_oil", "name": "Mustard oil", "unit": "litre", "price": 190.0, "stock": 12, "category": "oil", "aliases": ["mustard oil", "sarson tel", "sarson ka tel", "sarso tel"]},
+    {"sku": "milk", "name": "Milk 500ml packet", "unit": "packet", "price": 28.0, "stock": 36, "category": "dairy", "aliases": ["milk", "doodh", "dudh"]},
+    {"sku": "maggi", "name": "Maggi noodles packet", "unit": "packet", "price": 14.0, "stock": 100, "category": "snack", "aliases": ["maggi", "maggie", "noodles"]},
+    {"sku": "tea", "name": "Tea leaves 250g packet", "unit": "packet", "price": 120.0, "stock": 20, "category": "beverage", "aliases": ["tea", "chai patti", "chai", "chaipatti"]},
+    {"sku": "eggs", "name": "Eggs", "unit": "piece", "price": 7.0, "stock": 60, "category": "protein", "aliases": ["egg", "eggs", "anda", "ande"]},
+    {"sku": "bread", "name": "Bread loaf", "unit": "packet", "price": 45.0, "stock": 2, "category": "bakery", "aliases": ["bread", "double roti"]},
+    {"sku": "parle_g", "name": "Parle-G biscuits", "unit": "packet", "price": 10.0, "stock": 0, "category": "biscuit", "aliases": ["parle g", "parle-g", "parleg"]},
+    {"sku": "good_day", "name": "Good Day biscuits", "unit": "packet", "price": 30.0, "stock": 20, "category": "biscuit", "aliases": ["good day", "gooday"]}
+  ],
+  "customers": [
+    {"id": "9810000001", "name": "Sunita Devi", "credit_limit": 2000.0, "balance": 450.0},
+    {"id": "9810000002", "name": "Ramesh Kumar", "credit_limit": 1000.0, "balance": 900.0},
+    {"id": "9810000003", "name": "Farida Begum", "credit_limit": 3000.0, "balance": 0.0}
+  ],
+  "policy": {
+    "approval_bill_total": 3000.0,
+    "low_stock_threshold": 5,
+    "duplicate_window_minutes": 10
+  }
+}
