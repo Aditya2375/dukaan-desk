@@ -1,0 +1,357 @@
+[
+ {
+  "name": "simple cash order",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "2 kg chawal aur 1 kg cheeni chahiye",
+    "expect": "billed"
+   }
+  ],
+  "total": 16800
+ },
+ {
+  "name": "hinglish credit within limit",
+  "steps": [
+   {
+    "c": "9810000001",
+    "t": "bhaiya 1 packet maggi, 2 packet doodh udhaar me",
+    "expect": "billed"
+   }
+  ],
+  "balance": {
+   "9810000001": 52000
+  }
+ },
+ {
+  "name": "number words",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "teen packet maggi bhej do",
+    "expect": "billed"
+   }
+  ],
+  "total": 4200
+ },
+ {
+  "name": "half kilo",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "aadha kilo toor dal",
+    "expect": "billed"
+   }
+  ],
+  "total": 7000
+ },
+ {
+  "name": "grams to kg",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "500 gm sugar",
+    "expect": "billed"
+   }
+  ],
+  "total": 2400
+ },
+ {
+  "name": "ambiguous oil asks",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "1 litre oil chahiye",
+    "expect": "clarify"
+   }
+  ],
+  "bills": 0
+ },
+ {
+  "name": "unknown item asks",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "2 pizza",
+    "expect": "clarify"
+   }
+  ],
+  "bills": 0
+ },
+ {
+  "name": "missing quantity asks",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "chawal chahiye",
+    "expect": "clarify"
+   }
+  ],
+  "bills": 0
+ },
+ {
+  "name": "typo fuzzy match",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "2 packet magi",
+    "expect": "billed"
+   }
+  ],
+  "total": 2800
+ },
+ {
+  "name": "partial fill low stock",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "5 kg moong dal",
+    "expect": "billed"
+   }
+  ],
+  "total": 39000,
+  "stock": {
+   "moong_dal": "0"
+  }
+ },
+ {
+  "name": "out of stock item",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "2 parle g",
+    "expect": "out_of_stock"
+   }
+  ],
+  "bills": 0
+ },
+ {
+  "name": "substitute offered",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "3 packet parle-g",
+    "expect": "out_of_stock"
+   }
+  ],
+  "reply_has": "Good Day"
+ },
+ {
+  "name": "over credit limit needs approval",
+  "steps": [
+   {
+    "c": "9810000002",
+    "t": "2 kg toor dal udhaar",
+    "expect": "needs_approval"
+   }
+  ],
+  "bills": 0
+ },
+ {
+  "name": "approval then bill",
+  "steps": [
+   {
+    "c": "9810000002",
+    "t": "2 kg toor dal udhaar",
+    "expect": "needs_approval"
+   },
+   {
+    "approve": 1,
+    "expect": "billed"
+   }
+  ],
+  "bills": 1
+ },
+ {
+  "name": "approval rejected",
+  "steps": [
+   {
+    "c": "9810000002",
+    "t": "2 kg toor dal udhaar",
+    "expect": "needs_approval"
+   },
+   {
+    "reject": 1,
+    "expect": "rejected"
+   }
+  ],
+  "bills": 0,
+  "balance": {
+   "9810000002": 90000
+  }
+ },
+ {
+  "name": "new customer credit needs approval",
+  "steps": [
+   {
+    "c": "9899999999",
+    "t": "1 kg atta udhaar me",
+    "expect": "needs_approval"
+   }
+  ],
+  "bills": 0
+ },
+ {
+  "name": "new customer cash is fine",
+  "steps": [
+   {
+    "c": "9899999999",
+    "t": "1 kg atta",
+    "expect": "billed"
+   }
+  ],
+  "total": 4500
+ },
+ {
+  "name": "large bill needs approval",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "25 kg toor dal",
+    "expect": "needs_approval"
+   }
+  ],
+  "bills": 0
+ },
+ {
+  "name": "duplicate same id",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "2 kg chawal",
+    "id": "X1",
+    "expect": "billed"
+   },
+   {
+    "c": "9810000003",
+    "t": "2 kg chawal",
+    "id": "X1",
+    "expect": "duplicate"
+   }
+  ],
+  "bills": 1
+ },
+ {
+  "name": "duplicate resend new id",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "2 kg chawal",
+    "expect": "billed"
+   },
+   {
+    "c": "9810000003",
+    "t": "2 kg chawal!!",
+    "expect": "duplicate"
+   }
+  ],
+  "bills": 1
+ },
+ {
+  "name": "balance query",
+  "steps": [
+   {
+    "c": "9810000001",
+    "t": "mera baaki kitna hai",
+    "expect": "balance"
+   }
+  ]
+ },
+ {
+  "name": "payment reduces balance",
+  "steps": [
+   {
+    "c": "9810000001",
+    "t": "maine 200 rupaye gpay kar diye",
+    "expect": "payment_recorded"
+   }
+  ],
+  "balance": {
+   "9810000001": 25000
+  }
+ },
+ {
+  "name": "overpayment goes to owner",
+  "steps": [
+   {
+    "c": "9810000001",
+    "t": "maine 5000 rupaye de diye",
+    "expect": "needs_approval"
+   }
+  ],
+  "balance": {
+   "9810000001": 45000
+  }
+ },
+ {
+  "name": "gibberish escalates",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "???",
+    "expect": "escalated"
+   }
+  ]
+ },
+ {
+  "name": "stock never negative",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "10 packet bread",
+    "expect": "billed"
+   },
+   {
+    "c": "9810000001",
+    "t": "1 packet bread",
+    "expect": "out_of_stock"
+   }
+  ],
+  "bills": 1
+ },
+ {
+  "name": "dozen eggs",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "1 dozen anda",
+    "expect": "billed"
+   }
+  ],
+  "total": 8400
+ },
+ {
+  "name": "fraction of packet rejected",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "1.5 packet maggi",
+    "expect": "clarify"
+   }
+  ],
+  "bills": 0
+ },
+ {
+  "name": "oil bhej do is ambiguous not unknown",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "1 litre oil bhej do",
+    "expect": "clarify"
+   }
+  ],
+  "bills": 0,
+  "reply_has": "Sunflower"
+ },
+ {
+  "name": "do as number",
+  "steps": [
+   {
+    "c": "9810000003",
+    "t": "do packet maggi",
+    "expect": "billed"
+   }
+  ],
+  "total": 2800
+ }
+]
